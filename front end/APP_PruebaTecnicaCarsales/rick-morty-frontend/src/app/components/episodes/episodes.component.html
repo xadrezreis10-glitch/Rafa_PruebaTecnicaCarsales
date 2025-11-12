@@ -1,0 +1,20 @@
+<div class="episodes-container">
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando episodios...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    ⚠️ {{ error }}
+  </div>
+
+  <ul *ngIf="!loading && !error" class="episodes-list">
+    <li *ngFor="let episode of episodes" class="episode-card">
+      <div class="episode-header">
+        <h3>{{ episode.name }}</h3>
+        <span class="episode-code">{{ episode.episode }}</span>
+      </div>
+      <p class="episode-date">📅 {{ episode.air_date }}</p>
+    </li>
+  </ul>
+</div>
